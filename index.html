@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>НМТ БІОЛОГІЯ — ПОВНИЙ КУРС</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:#edf4ef;
+display:flex;
+color:#1e1e1e;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:300px;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+background:linear-gradient(to bottom,#0f2d23,#1e5b45);
+padding:25px;
+overflow-y:auto;
+box-shadow:5px 0 25px rgba(0,0,0,0.25);
+}
+
+.sidebar h1{
+font-family:'Cinzel',serif;
+font-size:34px;
+color:white;
+margin-bottom:35px;
+letter-spacing:2px;
+}
+
+.sidebar a{
+display:block;
+padding:16px;
+margin-bottom:14px;
+border-radius:18px;
+background:rgba(255,255,255,0.07);
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+cursor:pointer;
+}
+
+.sidebar a:hover{
+background:#4ea876;
+transform:translateX(6px);
+}
+
+/* CONTENT */
+
+.content{
+margin-left:300px;
+width:100%;
+padding:45px;
+}
+
+section{
+display:none;
+background:white;
+padding:55px;
+border-radius:35px;
+margin-bottom:40px;
+box-shadow:0 10px 35px rgba(0,0,0,0.08);
+animation:fade 0.4s ease;
+}
+
+section.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(12px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TITLES */
+
+h1{
+font-family:'Cinzel',serif;
+font-size:64px;
+margin-bottom:25px;
+letter-spacing:2px;
+color:#ffffff;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-size:48px;
+margin-bottom:30px;
+color:#14513c;
+}
+
+h3{
+font-family:'Playfair Display',serif;
+font-size:34px;
+margin-top:45px;
+margin-bottom:18px;
+color:#236b4e;
+}
+
+h4{
+font-size:24px;
+margin-bottom:15px;
+color:#14513c;
+}
+
+/* TEXT */
+
+p{
+font-size:18px;
+line-height:2;
+margin-bottom:20px;
+}
+
+ul{
+padding-left:28px;
+line-height:2;
+font-size:18px;
+margin-bottom:20px;
+}
+
+/* HERO */
+
+.hero{
+display:block;
+background:
+linear-gradient(rgba(14,45,35,0.82),rgba(14,45,35,0.82)),
+url('https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+padding:120px 70px;
+text-align:center;
+color:white;
+}
+
+.hero p{
+font-size:24px;
+max-width:950px;
+margin:auto;
+line-height:2;
+}
+
+/* IMAGES */
+
+img{
+width:100%;
+border-radius:25px;
+margin:30px 0;
+box-shadow:0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* BOXES */
+
+.card{
+background:#eef8f1;
+padding:28px;
+border-radius:24px;
+margin-bottom:25px;
+border-left:8px solid #49a36f;
+}
+
+.note{
+background:#fff7d9;
+padding:25px;
+border-radius:20px;
+margin:30px 0;
+border-left:8px solid #f1c84f;
+font-size:17px;
+line-height:1.8;
+}
+
+.quote{
+font-family:'Playfair Display',serif;
+font-size:28px;
+padding:30px;
+background:#f3faf5;
+border-left:8px solid #49a36f;
+border-radius:22px;
+line-height:1.8;
+margin:30px 0;
+color:#1f5d44;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin:25px 0;
+font-size:17px;
+}
+
+th{
+background:#2f7d5c;
+color:white;
+padding:18px;
+}
+
+td{
+padding:18px;
+border:1px solid #d6e8dc;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+body{
+flex-direction:column;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.content{
+margin-left:0;
+padding:20px;
+}
+
+section{
+padding:30px;
+}
+
+h1{
+font-size:46px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h1>🧬 НМТ</h1>
+
+<a onclick="showSection('home')">Головна</a>
+<a onclick="showSection('botany')">Ботаніка</a>
+<a onclick="showSection('zoology')">Зоологія</a>
+<a onclick="showSection('anatomy')">Анатомія</a>
+<a onclick="showSection('genetics')">Генетика</a>
+<a onclick="showSection('cell')">Клітина</a>
+<a onclick="showSection('ecology')">Екологія</a>
+<a onclick="showSection('evolution')">Еволюція</a>
+<a onclick="showSection('organic')">Органічна хімія</a>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<!-- HOME -->
+
+<section id="home" class="hero active">
+
+<h1>НМТ БІОЛОГІЯ</h1>
+
+<p>
+Повний великий курс для детальної підготовки до НМТ з біології та органічної хімії.
+<p>
+
+Усі теми структуровані по розділах:
+ботаніка,
+зоологія,
+генетика,
+анатомія,
+клітина,
+екологія,
+еволюція та органічна хімія.
+<p>
+(інформація ще буде додаватися! :>)
+</p>
+
+</section>
+
+<!-- BOTANY -->
+
+<section id="botany">
+
+<h2>🌿 Ботаніка</h2>
+
+<img src="https://naurok.com.ua/uploads/files/71384/142272/154351_html/images/142272.010.jpg">
+
+<h3>Будова квітки</h3>
+
+<p>
+Квітка — видозмінений нерозгалужений і обмежений в рості пагін, генеративний орган покритонасінних рослин.
+
+<p>
+Основними функціями квітки є: статеве розмноження, утворення чоловічого та жіночого гаметофітів, запилення, 
+формування плодів та насіння.
+
+</p>
+
+<div class="card">
+
+<h4>Основні частини квітки</h4>
+
+<ul>
+<li><strong>Квітконіжка</strong> — видозмінене стебло пагона, прикріплює квітку до стебла. Квітки, у яких її немає - сидячі.</li>
+
+<li><strong>Квітколоже</strong> — основа квітки, вкорочена частина квітки, на якій розташовані всі інші її складові.</li>
+
+</p>
+
+Буває плоске (півонія), конічне (малина), увігнуте (вишня).
+
+<li><strong>Оцвітина</strong> — чашечка і віночок.</li>
+
+<li><strong>Чашечка</strong> — нижня частина квітки, що складається з чашолистиків.</li>
+
+</p>
+
+Функція - захист внутрішніх частин квітки від несприятливих умов.
+
+<li><strong>Віночок</strong> — сукупність яскраво забарвлених пелюсток.</li>
+
+</p>
+
+Функція - приваблювання комах для запилення.
+
+<li><strong>Чашолистки</strong> — захищають бутон.</li>
+
+<li><strong>Пелюстки</strong> — приваблюють запилювачів.</li>
+
+<li><strong>Проста оцвітина</strong> — оцвітина, яка має лише чашечку або лише віночок.</li>
+
+<li><strong>Подвійна оцвітина</strong> — оцвітина, яка має лише чашечку і віночок.</li>
+
+</p>
+
+Квітки, які не мають оцвітини - голі (верба, ясен)
+
+<li><strong>Тичинка</strong> — чоловічий орган.</li>
+
+<li><strong>Маточка</strong> — жіночий орган, частина квітки, що забезпечує утворення насінних зачатків із зародковими мішками.</li>
+
+</ul>
+
+</div>
+
+<h3>Тичинка</h3>
+
+<p>
+Тичинка складається з тичинкової нитки та пиляка.
+У пиляку утворюється пилок.
+</p>
+
+- Чоловічий гаметофіт пилок.
+</p>
+
+
+- У зрілому пилковому зерні міститься вегетативна клітина і 2 спермії.
+</p>
+
+
+- Сукупність тичинок називають андроцеєм
+
+<h3>Маточка</h3>
+
+<p>
+Маточка складається із приймочки,
+стовпчика та зав’язі.
+У зав’язі містяться насінні зачатки.
+</p>
+Маточки утворюються із одного або кількох плодолистиків, а сукупність плодолистиків називається гінецеєм.
+
+<h3>Подвійне запліднення</h3>
+
+<p>
+Подвійне запліднення характерне лише для покритонасінних рослин.
+Його відкрив Сергій Навашин.
+</p>
+
+<p>
+Один спермій зливається з яйцеклітиною та утворює зиготу.
+Інший спермій зливається з центральною клітиною,
+утворюючи ендосперм.
+</p>
+
+<div class="note">
+ВАЖЛИВО ДЛЯ НМТ:
+із насінного зачатка утворюється насінина,
+а із зав’язі — плід.
+</div>
+
+<h3>Тканини рослин</h3>
+
+<table>
+
+<tr>
+<th>Тканина</th>
+<th>Функція</th>
+</tr>
+
+<tr>
+<td>Твірна</td>
+<td>Ріст рослини</td>
+</tr>
+
+<tr>
+<td>Покривна</td>
+<td>Захист</td>
+</tr>
+
+<tr>
+<td>Провідна</td>
+<td>Транспорт речовин</td>
+</tr>
+
+<tr>
+<td>Механічна</td>
+<td>Опора</td>
+</tr>
+
+</table>
+
+<img src="https://fs02.vseosvita.ua/02008den-e6c4-592x435.png">
+
+<h3>Фотосинтез</h3>
+
+<p>
+Фотосинтез — процес утворення органічних речовин із неорганічних
+за участю світла.
+Відбувається у хлоропластах.
+</p>
+
+:contentReference[oaicite:0]{index=0}
+
+<div class="quote">
+Фотосинтез — основа існування життя на Землі.
+</div>
+
+</section>
+
+<!-- ZOOLOGY -->
+
+<section id="zoology">
+
+<h2>🦴 Зоологія</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Human_skeleton_front_en.svg">
+
+<h3>Царство Тварини</h3>
+
+<p>
+Тварини — багатоклітинні еукаріотичні організми,
+які живляться готовими органічними речовинами.
+</p>
+
+<h3>Тип Губки</h3>
+
+<ul>
+<li>Найпримітивніші багатоклітинні.</li>
+<li>Не мають справжніх тканин.</li>
+<li>Ведуть прикріплений спосіб життя.</li>
+</ul>
+
+<h3>Кишковопорожнинні</h3>
+
+<ul>
+<li>Мають жалкі клітини.</li>
+<li>Променева симетрія.</li>
+<li>Є хижаками.</li>
+</ul>
+
+<h3>Плоскі черви</h3>
+
+<ul>
+<li>Білатеральна симетрія.</li>
+<li>Тришарові тварини.</li>
+<li>Багато паразитичних форм.</li>
+</ul>
+
+<h3>Круглі черви</h3>
+
+<ul>
+<li>Первинна порожнина тіла.</li>
+<li>Наскрізна травна система.</li>
+</ul>
+
+<h3>Кільчасті черви</h3>
+
+<ul>
+<li>Сегментоване тіло.</li>
+<li>Замкнена кровоносна система.</li>
+</ul>
+
+<h3>Молюски</h3>
+
+<ul>
+<li>Мають мантію.</li>
+<li>М’яке тіло.</li>
+<li>У більшості є мушля.</li>
+</ul>
+
+<h3>Членистоногі</h3>
+
+<ul>
+<li>Хітиновий покрив.</li>
+<li>Членисті кінцівки.</li>
+<li>Найчисленніший тип тварин.</li>
+</ul>
+
+<h3>Хордові</h3>
+
+<ul>
+<li>Наявність хорди.</li>
+<li>Нервова трубка.</li>
+<li>Розвинений мозок.</li>
+</ul>
+
+<h3>Ссавці</h3>
+
+<ul>
+<li>Теплокровні.</li>
+<li>Мають волосяний покрив.</li>
+<li>Вигодовують дитинчат молоком.</li>
+</ul>
+
+<img src="https://knygy.com.ua/pix/0a/ae/77/0aae77b061262bad02c4a01786a27fb9.jpg">
+
+</section>
+
+<!-- ANATOMY -->
+
+<section id="anatomy">
+
+<h2>❤️ Анатомія людини</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Internal_organs.png">
+
+<h3>Опорно-рухова система</h3>
+
+<p>
+Складається зі скелета та м’язів.
+Скелет виконує опорну,
+захисну та рухову функції.
+</p>
+
+<h3>Кровоносна система</h3>
+
+<p>
+Серце людини чотирикамерне:
+два передсердя та два шлуночки.
+</p>
+
+<ul>
+<li>Артерії — несуть кров від серця.</li>
+<li>Вени — несуть кров до серця.</li>
+<li>Капіляри — місце газообміну.</li>
+</ul>
+
+<h3>Дихальна система</h3>
+
+<p>
+Газообмін відбувається в альвеолах легень.
+</p>
+
+<h3>Нервова система</h3>
+
+<ul>
+<li>Головний мозок</li>
+<li>Спинний мозок</li>
+<li>Нерви</li>
+</ul>
+
+<h3>Ендокринна система</h3>
+
+<p>
+Регуляція організму за допомогою гормонів.
+</p>
+
+</section>
+
+<!-- GENETICS -->
+
+<section id="genetics">
+
+<h2>🧬 Генетика</h2>
+
+<img src="data:image/jpeg;base64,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">
+
+<h3>Основні поняття</h3>
+
+<ul>
+<li><strong>Спадковість</strong> — властивість організмів передавати свої ознаки потомству</li>
+<li><strong>Мінливість</strong> —здатність організму набувати нових ознак у процесі онтогенезу</li>
+<li><strong>Локус</strong> — місце розташування гена в хромосомі.</li>
+<li><strong>Алельні гени</strong> — гени, розташовані у подібних локусах гомологічних хромосом</li>
+<li><strong>Алель</strong> — один із пари генів, розміщених один навпроти одного в гомологічних хромосомах</li>
+<li><strong>Ген</strong> — ділянка ДНК.</li>
+<li><strong>Генотип</strong> — сукупність усых  генів.</li>
+<li><strong>Фенотип</strong> — сукупність ознак.Ознаки і властивості організму, які є наслідком прояву генотипу</li>
+<li><strong>Домінантна ознака</strong> — виявлення дії гена, який перебуває в парі з іншим
+невиявленим геном, переважає.</li>
+<li><strong>Рецесивна ознака</strong> — існування гена в невиявленому стані, пригнічується.</li>
+<li><strong>Рецесивна ознака</strong> — ыснування гена в невиявленому стані, пригнічується.</li>
+
+</ul>
+
+<h3>1 Закон Менделя</h3>
+
+<p>
+Закон одноманітності гібридів першого покоління.
+При схрещуванні двох гомозигот
+усі нащадки однакові.
+</p>
+
+При моногібридному схрещуванні гомозиготних
+особин, які відрізняються за однією парою
+альтернативних ознак, спостерігається
+одноманітність гібридів першого покоління F1 як за
+фенотипом, так і за генотипом.
+
+За фенотипом усі особини мають домінантну ознаку,
+за генотипом вони гетерозиготні.
+</p>
+
+<h3>2 Закон Менделя</h3>
+
+<p>
+Закон розщеплення ознак.
+</p>
+
+При схрещуванні гібридів першого покоління між
+собою серед їхніх нащадків спостерігається
+розщеплення ознак за фенотипом у
+співвідношенні 3:1 і за генотипом у співвідношенні
+1:2:1.
+</p>
+
+:contentReference[oaicite:1]{index=1}
+
+<h3>3 Закон Менделя</h3>
+
+<p>
+Закон незалежного успадкування ознак.
+</p>
+
+При ди- чи полігібридному схрещуванні кожна
+пара ознак успадковується незалежно від
+інших пар.
+</p>
+
+<h3>Мутації</h3>
+
+<table>
+
+<tr>
+<th>Тип</th>
+<th>Особливість</th>
+</tr>
+
+<tr>
+<td>Генні</td>
+<td>Зміни в гені</td>
+</tr>
+
+<tr>
+<td>Хромосомні</td>
+<td>Зміни структури хромосом</td>
+</tr>
+
+<tr>
+<td>Геномні</td>
+<td>Зміна кількості хромосом</td>
+</tr>
+
+</table>
+
+<h3>Біосинтез білка</h3>
+
+<p>
+Інформація передається:
+ДНК → іРНК → білок.
+</p>
+
+</section>
+
+<!-- CELL -->
+
+<section id="cell">
+
+<h2>🔬 Клітина</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Celltypes.svg">
+
+<h3>Основні органели</h3>
+
+<ul>
+<li>Ядро — зберігає спадкову інформацію.</li>
+<li>Мітохондрії — утворення енергії.</li>
+<li>Рибосоми — синтез білка.</li>
+<li>Комплекс Гольджі — транспорт речовин.</li>
+<li>Лізосоми — внутрішньоклітинне травлення.</li>
+</ul>
+
+<img src="https://www.ranok.com.ua/storage/img/product/fa79015f36cbe969.jpg">
+
+<img src="https://knygy.com.ua/pix/b9/ce/8f/b9ce8f9530205e8f6f2e6219faabbf51.jpg">
+
+
+
+<h3>Мітоз</h3>
+
+<p>
+Поділ соматичних клітин.
+Утворюються дві дочірні клітини.
+</p>
+
+<h3>Мейоз</h3>
+
+<p>
+Поділ статевих клітин.
+Утворюються чотири клітини з гаплоїдним набором.
+</p>
+
+</section>
+
+<!-- ECOLOGY -->
+
+<section id="ecology">
+
+<h2>🌍 Екологія</h2>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Food_chain.svg">
+
+<h3>Екосистема</h3>
+
+<p>
+Екосистема — сукупність живих організмів
+та середовища існування.
+</p>
+
+<h3>Ланцюги живлення</h3>
+
+<ul>
+<li>Продуценти</li>
+<li>Консументи</li>
+<li>Редуценти</li>
+</ul>
+
+<h3>Біосфера</h3>
+
+<p>
+Глобальна оболонка життя Землі.
+</p>
+
+</section>
+
+<!-- EVOLUTION -->
+
+<section id="evolution">
+
+<h2>🦖 Еволюція</h2>
+
+<h3>Теорія Дарвіна</h3>
+
+<ul>
+<li>Спадкова мінливість</li>
+<li>Боротьба за існування</li>
+<li>Природний добір</li>
+</ul>
+
+<h3>Мікроеволюція</h3>
+
+<p>
+Зміни всередині виду.
+</p>
+
+<h3>Макроеволюція</h3>
+
+<p>
+Утворення нових великих таксонів.
+</p>
+
+</section>
+
+<!-- ORGANIC -->
+
+<section id="organic">
+
+<h2>🧪 Органічна хімія</h2>
+
+<h3>Органічні речовини</h3>
+
+<p>
+Органічна хімія вивчає сполуки Карбону.
+</p>
+
+<h3>Алкани</h3>
+
+<p>
+Насичені вуглеводні.
+</p>
+
+:contentReference[oaicite:2]{index=2}
+
+<h3>Алкени</h3>
+
+<p>
+Містять подвійний зв’язок.
+</p>
+
+:contentReference[oaicite:3]{index=3}
+
+<h3>Алкіни</h3>
+
+<p>
+Містять потрійний зв’язок.
+</p>
+
+<h3>Спирти</h3>
+
+<p>
+Містять гідроксильну групу OH.
+</p>
+
+<h3>Карбонові кислоти</h3>
+
+<p>
+Містять карбоксильну групу COOH.
+</p>
+
+<h3>Білки</h3>
+
+<ul>
+<li>Первинна структура</li>
+<li>Вторинна структура</li>
+<li>Третинна структура</li>
+<li>Четвертинна структура</li>
+</ul>
+
+<h3>АТФ</h3>
+
+<p>
+Універсальне джерело енергії клітини.
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+function showSection(id){
+
+let sections=document.querySelectorAll("section");
+
+sections.forEach(section=>{
+section.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
